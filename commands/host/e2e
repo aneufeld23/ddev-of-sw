@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# #ddev-generated
+## Description: Smoke-Tests (Playwright) gegen die lokale DDEV-Instanz
+## Usage: e2e [Playwright-Optionen]
+## Example: "ddev e2e" or "ddev e2e --grep Warenkorb" or "ddev e2e --headed"
+
+# Läuft auf dem Host: Im Web-Container fehlen Browser und Systempakete. Die Tests selbst kommen aus
+# orangefluid/shopware-deployer, hier steht bewusst keine Testlogik.
+suite="${DDEV_APPROOT}/vendor/orangefluid/shopware-deployer/e2e/run.sh"
+
+if [ ! -f "${suite}" ]; then
+  echo "Die Smoke-Tests brauchen orangefluid/shopware-deployer ab 3.1.0:" >&2
+  echo "  ddev composer require orangefluid/shopware-deployer:^3.1" >&2
+  exit 1
+fi
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Node.js fehlt auf diesem Rechner (nicht im Container), z.B.: brew install node" >&2
+  exit 1
+fi
+
+# Bei gestopptem Projekt antwortet der Router mit 404 und jeder Test schlägt irreführend fehl.
+# E2E_BASE_URL zeigt auf ein anderes Ziel, dann ist DDEV egal.
+if [ -z "${E2E_BASE_URL:-}" ] && [ "${E2E_ENV:-local}" = "local" ] \
+  && [ -z "$(docker ps -q --filter "name=^ddev-${DDEV_SITENAME}-web$" --filter status=running)" ]; then
+  echo "${DDEV_SITENAME} läuft nicht. Erst starten: ddev start" >&2
+  exit 1
+fi
+
+cd "${DDEV_APPROOT}" && exec bash "${suite}" "$@"

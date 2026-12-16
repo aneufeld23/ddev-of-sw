@@ -72,6 +72,7 @@ Release-Tarballs nutzen `git archive`. In [`.gitattributes`](.gitattributes) dar
 | `php/shopware.ini` | Shopware-PHP-Performance-Einstellungen (ohne `opcache.validate_timestamps = 0`) |
 | `commands/web/*` | Shopware- und Console-Shortcuts |
 | `commands/host/hip` | Image-Proxy vom Host |
+| `commands/host/e2e` | Smoke-Tests vom Host |
 
 ## Commands
 
@@ -89,6 +90,9 @@ Release-Tarballs nutzen `git archive`. In [`.gitattributes`](.gitattributes) dar
 | `ddev cca` | Alle Caches leeren |
 | `ddev ip` | Image-Proxy im Container, öffentlich über `https://<projekt>.ddev.site:9996` |
 | `ddev hip` | Wie `ddev ip`; der Proxy läuft im Container, damit Port 9996 frei für den Router bleibt |
+| `ddev e2e` | Smoke-Tests (Playwright) gegen die lokale Instanz, Optionen gehen an Playwright weiter, z. B. `--grep Warenkorb` |
+
+`ddev e2e` ist nur der Aufruf. Die Tests kommen aus `orangefluid/shopware-deployer` (ab 3.1.0), Seiten und Besonderheiten stehen im Projekt in `tests/e2e/shop.ts`. Der Befehl läuft auf dem Rechner und braucht dort Node.js. Ergebnisse liegen in `var/e2e/`. Details: README von `shopware-deployer`, Abschnitt „E2E-Tests“.
 
 `config.watch.yaml` veröffentlicht die Ports über `ddev-router`. Der Router belegt jeden Host-Port nur einmal und wählt das Projekt über den Hostnamen, deshalb können mehrere Projekte dieselben Container-Ports nutzen. Aufgerufen wird weiter über HTTPS:
 

@@ -11,6 +11,7 @@ project_files:
   - mysql/my.cnf
   - php/shopware.ini
   - commands/.gitattributes
+  - commands/host/e2e
   - commands/host/hip
   - commands/web/ab
   - commands/web/abf

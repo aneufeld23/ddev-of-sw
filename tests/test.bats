@@ -47,6 +47,7 @@ health_checks() {
   assert_file_exist ".ddev/commands/.gitattributes"
   assert_file_exist ".ddev/commands/web/sw"
   assert_file_exist ".ddev/commands/host/hip"
+  assert_file_exist ".ddev/commands/host/e2e"
 
   # Verify #ddev-generated marker in .env.adminer
   run grep -q '#ddev-generated' .ddev/.env.adminer
@@ -63,6 +64,13 @@ health_checks() {
   assert_success
   run ddev help hip
   assert_success
+  run ddev help e2e
+  assert_success
+
+  # Ohne shopware-deployer muss e2e mit einem Hinweis abbrechen
+  run ddev e2e
+  assert_failure
+  assert_output --partial "orangefluid/shopware-deployer"
 }
 
 teardown() {

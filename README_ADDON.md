@@ -49,6 +49,7 @@ After installation, make sure to commit the `.ddev` directory to version control
 | `ddev cca` | Clear all caches |
 | `ddev ip` | Image proxy in the web container at `https://<project>.ddev.site:9996` |
 | `ddev hip` | Same as `ddev ip`; the proxy stays in the container so the router can own port 9996 |
+| `ddev e2e` | Playwright smoke tests from `orangefluid/shopware-deployer` (>= 3.1.0) against the local instance; runs on the host, needs Node.js |
 
 `config.watch.yaml` publishes the watcher ports through `ddev-router`. The router binds each host port once and selects the project by hostname, so several projects can keep the standard container ports:
 
