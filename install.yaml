@@ -10,6 +10,7 @@ project_files:
   - config.watch.yaml
   - mysql/my.cnf
   - php/shopware.ini
+  - web-build/Dockerfile.shopware-cli
   - commands/.gitattributes
   - commands/host/e2e
   - commands/host/hip

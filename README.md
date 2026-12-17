@@ -59,7 +59,7 @@ Release-Tarballs nutzen `git archive`. In [`.gitattributes`](.gitattributes) dar
 ## Voraussetzungen
 
 - DDEV >= v1.24.10
-- Shopware-DDEV-Projekt (`shopware-cli` ist dort bereits enthalten)
+- Shopware-DDEV-Projekt (`web-build/Dockerfile.shopware-cli` installiert eine aktuelle `shopware-cli` aus `shopware/shopware-cli:bin`, da die in DDEV enthaltene Version oft hinterherhinkt)
 - Für Adminer: separates `ddev/ddev-adminer` Add-on (dieses Add-on liefert nur `.env.adminer` mit)
 
 ## Enthaltene Dateien
@@ -70,6 +70,7 @@ Release-Tarballs nutzen `git archive`. In [`.gitattributes`](.gitattributes) dar
 | `config.watch.yaml` | Watcher- und Image-Proxy-Ports über den DDEV-Router |
 | `mysql/my.cnf` | MySQL-`sql_mode` und `group_concat_max_len` |
 | `php/shopware.ini` | Shopware-PHP-Performance-Einstellungen (ohne `opcache.validate_timestamps = 0`) |
+| `web-build/Dockerfile.shopware-cli` | Aktuelle `shopware-cli` aus `shopware/shopware-cli:bin` |
 | `commands/web/*` | Shopware- und Console-Shortcuts |
 | `commands/host/hip` | Image-Proxy vom Host |
 | `commands/host/e2e` | Smoke-Tests vom Host |

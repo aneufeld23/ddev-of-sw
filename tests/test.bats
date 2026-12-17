@@ -44,6 +44,7 @@ health_checks() {
   assert_file_exist ".ddev/config.watch.yaml"
   assert_file_exist ".ddev/mysql/my.cnf"
   assert_file_exist ".ddev/php/shopware.ini"
+  assert_file_exist ".ddev/web-build/Dockerfile.shopware-cli"
   assert_file_exist ".ddev/commands/.gitattributes"
   assert_file_exist ".ddev/commands/web/sw"
   assert_file_exist ".ddev/commands/host/hip"
@@ -57,6 +58,14 @@ health_checks() {
   run grep -q 'https_port: 9997' .ddev/config.watch.yaml
   assert_success
   run grep -q 'external-url' .ddev/commands/web/ip
+  assert_success
+  run grep -q '#ddev-generated' .ddev/web-build/Dockerfile.shopware-cli
+  assert_success
+  run grep -q 'shopware/shopware-cli:bin' .ddev/web-build/Dockerfile.shopware-cli
+  assert_success
+
+  # Verify shopware-cli is available in the web container
+  run ddev exec shopware-cli --version
   assert_success
 
   # Verify custom commands are present
